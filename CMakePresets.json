@@ -1,0 +1,91 @@
+{
+    "version": 6,
+    "configurePresets": [
+        {
+            "name": "base",
+            "binaryDir": "${sourceDir}/build/${presetName}",
+            "installDir": "${sourceDir}/build/install/${presetName}",
+            "cacheVariables": {},
+            "hidden": true
+        },
+        {
+            "name": "Release-base",
+            "inherits": [
+                "base"
+            ],
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Release"
+            },
+            "hidden": true
+        },
+        {
+            "name": "RelWithDebInfo-base",
+            "inherits": [
+                "base"
+            ],
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "RelWithDebInfo"
+            },
+            "hidden": true
+        },
+        {
+            "name": "Debug-base",
+            "inherits": [
+                "base"
+            ],
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Debug"
+            },
+            "hidden": true
+        },
+        {
+            "name": "GCC-Release",
+            "description": "GCC Release Build.",
+            "inherits": [
+                "Release-base"
+            ]
+        },
+        {
+            "name": "GCC-RelWithDebInfo",
+            "description": "GCC RelWithDebInfo Build.",
+            "inherits": [
+                "RelWithDebInfo-base"
+            ]
+        },
+        {
+            "name": "GCC-Debug",
+            "description": "GCC Debug Build.",
+            "inherits": [
+                "Debug-base"
+            ]
+        }
+    ],
+    "buildPresets": [
+        {
+            "name": "base",
+            "hidden": true,
+            "jobs": 0
+        },
+        {
+            "name": "GCC-Release",
+            "configurePreset": "GCC-Release",
+            "inherits": [
+                "base"
+            ]
+        },
+        {
+            "name": "GCC-RelWithDebInfo",
+            "configurePreset": "GCC-RelWithDebInfo",
+            "inherits": [
+                "base"
+            ]
+        },
+        {
+            "name": "GCC-Debug",
+            "configurePreset": "GCC-Debug",
+            "inherits": [
+                "base"
+            ]
+        }
+    ]
+}
